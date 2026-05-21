@@ -60,7 +60,6 @@ type StitchCropLineArgs = {
 export type LocaleMessages = {
   htmlLang: string;
   app: {
-    brand: string;
     languageSwitchLabel: string;
     languageSwitchText: string;
   };
@@ -112,7 +111,6 @@ export type LocaleMessages = {
     unablePreviewImage: string;
   };
   home: {
-    eyebrow: string;
     title: string;
     lead: string;
     primaryToolsAria: string;
@@ -245,7 +243,6 @@ export const messages: Record<Locale, LocaleMessages> = {
   en: {
     htmlLang: "en",
     app: {
-      brand: "Local Image Toolkit",
       languageSwitchLabel: "Switch language to Chinese",
       languageSwitchText: "中文",
     },
@@ -298,7 +295,6 @@ export const messages: Record<Locale, LocaleMessages> = {
       unablePreviewImage: "Unable to generate this preview.",
     },
     home: {
-      eyebrow: "Pure front-end editing",
       title: "Local Image Toolkit",
       lead: "Crop and redact images locally with original-pixel export.",
       primaryToolsAria: "Primary tools",

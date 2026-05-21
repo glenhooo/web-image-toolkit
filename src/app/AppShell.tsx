@@ -8,7 +8,7 @@ function LocalizedAppShell() {
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
-        <Link className={styles.brand} to="/"></Link>
+        <Link to="/"></Link>
         <button
           className={styles.languageButton}
           type="button"
