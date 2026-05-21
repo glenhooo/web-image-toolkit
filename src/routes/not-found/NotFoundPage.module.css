@@ -1,0 +1,23 @@
+.page {
+  padding: 48px 24px 64px;
+  display: grid;
+  gap: 16px;
+  max-width: 32rem;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+.copy {
+  margin: 0;
+  line-height: 1.65;
+  opacity: 0.84;
+}
+
+.link {
+  width: fit-content;
+  color: inherit;
+}

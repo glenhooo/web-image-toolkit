@@ -1,0 +1,380 @@
+.page {
+  min-height: 100vh;
+}
+
+.main {
+  width: min(100%, 82rem);
+  margin: 0 auto;
+  padding: 24px 16px 108px;
+}
+
+.intro {
+  display: grid;
+  gap: 16px;
+  padding-top: clamp(24px, 7vw, 76px);
+}
+
+.error {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, #b42318 34%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, #b42318 8%, white);
+  color: #7a271a;
+  font-weight: 700;
+}
+
+.status {
+  margin: 0;
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  text-align: center;
+}
+
+.editorShell {
+  display: grid;
+  gap: 18px;
+}
+
+.stagePanel {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 24px;
+  background:
+    linear-gradient(45deg, color-mix(in srgb, white 4%, transparent) 25%, transparent 25%),
+    linear-gradient(-45deg, color-mix(in srgb, white 4%, transparent) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, color-mix(in srgb, white 4%, transparent) 75%),
+    linear-gradient(-45deg, transparent 75%, color-mix(in srgb, white 4%, transparent) 75%),
+    #111827;
+  background-position:
+    0 0,
+    0 12px,
+    12px -12px,
+    -12px 0;
+  background-size: 24px 24px;
+  box-shadow: 0 22px 70px color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.sequence {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sequence[data-direction='horizontal'] {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(18rem, 24rem);
+  overflow-x: auto;
+  padding-bottom: 4px;
+  overscroll-behavior-x: contain;
+}
+
+.imageCard {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, white 18%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, white 94%, var(--color-bg));
+  color: var(--color-fg);
+}
+
+.cardHeader {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.orderBadge {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--color-fg);
+  color: var(--color-bg);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.cardTitleGroup {
+  min-width: 0;
+}
+
+.cardTitle {
+  margin: 0;
+  overflow: hidden;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardMeta {
+  margin: 2px 0 0;
+  color: color-mix(in srgb, currentColor 68%, transparent);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.removeButton,
+.addButton,
+.toolButton {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, white 66%, var(--color-bg));
+  color: var(--color-fg);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.removeButton {
+  min-height: 34px;
+  font-size: 0.82rem;
+}
+
+.addButton {
+  justify-self: start;
+  min-height: 42px;
+}
+
+.removeButton:disabled,
+.addButton:disabled,
+.toolButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.removeButton:focus-visible,
+.addButton:focus-visible,
+.toolButton:focus-visible,
+.cropLine:focus-visible,
+.cropField input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-accent) 42%, transparent);
+  outline-offset: 3px;
+}
+
+.previewFrame {
+  position: relative;
+  width: 100%;
+  max-height: 360px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #0b1220;
+}
+
+.previewImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.cropOverlay {
+  position: absolute;
+  inset: 0;
+}
+
+.cropMask {
+  position: absolute;
+  background: rgba(8, 13, 24, 0.58);
+  pointer-events: none;
+}
+
+.cropLine {
+  position: absolute;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.cropLine::before,
+.cropLine::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.cropLine::before {
+  background: color-mix(in srgb, var(--color-accent) 88%, white);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.34);
+}
+
+.cropLine::after {
+  border-radius: 999px;
+  background: color-mix(in srgb, white 88%, var(--color-accent));
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+.cropLine[data-edge='top'],
+.cropLine[data-edge='bottom'] {
+  left: 0;
+  width: 100%;
+  height: 26px;
+  transform: translateY(-50%);
+  cursor: ns-resize;
+}
+
+.cropLine[data-edge='top']::before,
+.cropLine[data-edge='bottom']::before {
+  top: 12px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+
+.cropLine[data-edge='top']::after,
+.cropLine[data-edge='bottom']::after {
+  top: 6px;
+  left: 50%;
+  width: 28px;
+  height: 14px;
+  transform: translateX(-50%);
+}
+
+.cropLine[data-edge='left'],
+.cropLine[data-edge='right'] {
+  top: 0;
+  width: 26px;
+  height: 100%;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+}
+
+.cropLine[data-edge='left']::before,
+.cropLine[data-edge='right']::before {
+  top: 0;
+  left: 12px;
+  width: 2px;
+  height: 100%;
+}
+
+.cropLine[data-edge='left']::after,
+.cropLine[data-edge='right']::after {
+  top: 50%;
+  left: 6px;
+  width: 14px;
+  height: 28px;
+  transform: translateY(-50%);
+}
+
+.cropFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cropField {
+  display: grid;
+  gap: 6px;
+  color: color-mix(in srgb, currentColor 76%, transparent);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.cropField input {
+  min-width: 0;
+  height: 38px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, white 72%, var(--color-bg));
+  color: var(--color-fg);
+  font: inherit;
+}
+
+.controlPanel {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: 22px;
+  background: color-mix(in srgb, white 50%, var(--color-bg));
+}
+
+.eyebrow {
+  margin: 0 0 -8px;
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.metaTitle {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.15rem, 3vw, 1.7rem);
+  letter-spacing: -0.035em;
+}
+
+.metaText {
+  margin: -6px 0 4px;
+  color: color-mix(in srgb, currentColor 68%, transparent);
+}
+
+.hiddenInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.toolGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolButton[aria-pressed='true'],
+.activeToolButton {
+  border-color: var(--color-fg);
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+@media (max-width: 560px) {
+  .cardHeader {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .removeButton {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .cropFields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 980px) {
+  .main {
+    padding-inline: 24px;
+  }
+
+  .editorShell {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    align-items: start;
+  }
+
+  .controlPanel {
+    position: sticky;
+    top: 18px;
+  }
+}

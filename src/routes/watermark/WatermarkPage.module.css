@@ -1,0 +1,274 @@
+.page {
+  min-height: 100vh;
+}
+
+.main {
+  width: min(100%, 78rem);
+  margin: 0 auto;
+  padding: 24px 16px 108px;
+}
+
+.intro {
+  display: grid;
+  gap: 16px;
+  padding-top: clamp(24px, 7vw, 76px);
+}
+
+.error {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, #b42318 34%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, #b42318 8%, white);
+  color: #7a271a;
+  font-weight: 700;
+}
+
+.status {
+  margin: 0;
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  text-align: center;
+}
+
+.editorShell {
+  display: grid;
+  gap: 18px;
+}
+
+.stagePanel {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 28px;
+  background:
+    linear-gradient(45deg, color-mix(in srgb, white 4%, transparent) 25%, transparent 25%),
+    linear-gradient(-45deg, color-mix(in srgb, white 4%, transparent) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, color-mix(in srgb, white 4%, transparent) 75%),
+    linear-gradient(-45deg, transparent 75%, color-mix(in srgb, white 4%, transparent) 75%),
+    #111827;
+  background-position:
+    0 0,
+    0 12px,
+    12px -12px,
+    -12px 0;
+  background-size: 24px 24px;
+  box-shadow: 0 22px 70px color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.previewViewport {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #0b1220;
+}
+
+.previewImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.watermarkOverlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.watermarkText {
+  position: absolute;
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.34);
+  transform-origin: center;
+  white-space: nowrap;
+}
+
+.controlPanel {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: 22px;
+  background: color-mix(in srgb, white 50%, var(--color-bg));
+}
+
+.eyebrow {
+  margin: 0 0 -8px;
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.metaTitle {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.15rem, 3vw, 1.7rem);
+  letter-spacing: -0.035em;
+}
+
+.metaText {
+  margin: -6px 0 4px;
+  color: color-mix(in srgb, currentColor 68%, transparent);
+}
+
+.field,
+.fieldset {
+  display: grid;
+  gap: 8px;
+}
+
+.label,
+.rangeLabel > span,
+.checkLabel,
+.colorLabel {
+  color: color-mix(in srgb, currentColor 76%, transparent);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.textInput {
+  min-height: 42px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, white 72%, var(--color-bg));
+  color: var(--color-fg);
+  font: inherit;
+}
+
+.textInput:focus-visible,
+.range:focus-visible,
+.colorInput:focus-visible,
+.presetButton:focus-visible,
+.resetButton:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-accent) 42%, transparent);
+  outline-offset: 3px;
+}
+
+.presetGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.presetButton,
+.resetButton {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, white 66%, var(--color-bg));
+  color: var(--color-fg);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.presetButton[aria-pressed='true'],
+.activePresetButton {
+  border-color: var(--color-fg);
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+.rangeLabel {
+  display: grid;
+  grid-template-columns: 5.8rem minmax(7rem, 1fr) 4rem;
+  align-items: center;
+  gap: 10px;
+}
+
+.range {
+  min-width: 0;
+  accent-color: var(--color-accent);
+}
+
+.range:disabled {
+  cursor: not-allowed;
+  opacity: 0.44;
+}
+
+.rangeLabel output {
+  color: color-mix(in srgb, currentColor 68%, transparent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: right;
+}
+
+.checkLabel,
+.colorLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.checkLabel {
+  justify-content: flex-start;
+}
+
+.checkLabel input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+}
+
+.colorInput {
+  width: 48px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, white 72%, var(--color-bg));
+  cursor: pointer;
+}
+
+.resetButton {
+  justify-self: start;
+}
+
+.resetButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+@media (max-width: 520px) {
+  .presetGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .rangeLabel {
+    grid-template-columns: 1fr 3.6rem;
+  }
+
+  .rangeLabel > span {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 960px) {
+  .main {
+    padding-inline: 24px;
+  }
+
+  .editorShell {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    align-items: start;
+  }
+
+  .controlPanel {
+    position: sticky;
+    top: 18px;
+  }
+}
