@@ -514,7 +514,7 @@ export const messages: Record<Locale, LocaleMessages> = {
       primaryToolsAria: "主要工具",
       cropTitle: "裁剪图片",
       cropCopy: "自由裁剪、比例预设、旋转和翻转。",
-      redactTitle: "遮盖图片",
+      redactTitle: "图片打码",
       redactCopy: "用矩形或画笔进行模糊、马赛克处理。",
       watermarkTitle: "文字水印",
       watermarkCopy: "添加文字水印，并调整位置、重复、间距和角度。",
@@ -556,14 +556,14 @@ export const messages: Record<Locale, LocaleMessages> = {
         "选择适合专业使用的裁剪导出。原始格式会在浏览器支持时保留源文件格式。",
     },
     redact: {
-      title: "遮盖图片",
-      dropzoneTitle: "拖入图片开始遮盖",
+      title: "图片打码",
+      dropzoneTitle: "拖入图片开始处理",
       dropzoneHint:
         "在本地对敏感区域进行模糊或马赛克处理。预览与最终原始像素导出相互独立。",
       editorAria: "遮盖编辑器",
       canvasAria: "遮盖画布",
-      actionsAria: "遮盖操作",
-      metaEyebrow: "本地遮盖预览",
+      actionsAria: "打码操作",
+      metaEyebrow: "本地打码预览",
       metaSourcePreview: ({
         sourceWidth,
         sourceHeight,
